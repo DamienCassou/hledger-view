@@ -33,7 +33,11 @@ export async function getBalances(account, periodicity) {
 
 function executeHledgerCommand(args) {
   // noinspection JSCheckFunctionSignatures
-  return execFileAsync("hledger", ["-f", process.env.LEDGER_FILE, ...args], {
-    encoding: "utf-8",
-  });
+  return execFileAsync(
+    process.env.HLEDGER_BINARY || "hledger",
+    ["-f", process.env.LEDGER_FILE, ...args],
+    {
+      encoding: "utf-8",
+    },
+  );
 }
