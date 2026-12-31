@@ -1,0 +1,49 @@
+; * Accounts
+account asset:current
+account asset:cash
+account expense:food
+account income:salary
+account equity:retained earnings
+
+; * Transactions
+; ** January
+
+2026-01-01 opening balance
+    asset:current                                100
+    asset:cash                                    20
+    equity:retained earnings                    -120
+
+2026-01-30 my company
+    asset:current                               1000
+    income:salary                              -1000
+
+2026-01-31 shop
+    asset:current                               -100
+    expense:food                                 100
+
+; ** February
+
+2026-02-02 cash machine
+    asset:current                               -200
+    asset:cash                                   200
+
+2026-02-27 shop
+    asset:cash                                   -50
+    expense:food                                  50
+
+2026-02-27 my company
+    asset:current                               1000
+    income:salary                              -1000
+
+2026-02-28 shop
+    asset:current                               -150
+    expense:food                                 150
+
+; * COMMENT
+; Local Variables:
+; eval: (outli-mode)
+; eval: (orgtbl-mode)
+; completion-ignore-case: t
+; eval: (add-hook 'before-save-hook #'ledger-mode-clean-buffer nil t)
+; eval: (add-hook 'before-save-hook #'whitespace-cleanup nil t)
+; End:
