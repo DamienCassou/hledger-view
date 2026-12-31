@@ -3,26 +3,35 @@ import { execFile } from "node:child_process";
 const execFileAsync = promisify(execFile);
 
 export async function getAccounts() {
-  const { stdout } = await execFileAsync("hledger", ["accounts"], {
-    encoding: "utf-8",
-  });
+  const { stdout } = await executeHledgerCommand(["accounts"]);
 
   return stdout.split("\n").filter((line) => line.trim() !== "");
 }
 
 export async function getBalances(account, periodicity) {
-  const { stdout } = await execFileAsync(
-    "hledger",
-    ["balance", account, `--${periodicity}`, "--output-format=json"],
-    { encoding: "utf-8" },
-  );
+  // hledger queries are regexes: escape special characters in `account`
+  const escapedAccount = account.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const query = `acct:^${escapedAccount}(:|$)`;
 
-  const { prRows } = JSON.parse(stdout);
-  const prrAmounts = prRows[0].prrAmounts;
+  const { stdout } = await executeHledgerCommand([
+    "balance",
+    query,
+    `--${periodicity}`,
+    "--output-format=json",
+  ]);
+  const { prDates, prTotals } = JSON.parse(stdout);
 
-  const result = prrAmounts.map((prrAmount) => ({
-    amount: prrAmount[0].aquantity.floatingPoint,
+  // A period without any amount is an empty array.
+  // shortcut: only reads the first commodity, extend if accounts mix several.
+  const result = prTotals.prrAmounts.map((amounts, index) => ({
+    periodStart: prDates[index][0].contents,
+    amount: amounts[0]?.aquantity.floatingPoint ?? 0,
   }));
 
   return result;
+}
+
+function executeHledgerCommand(args) {
+  // noinspection JSCheckFunctionSignatures
+  return execFileAsync("hledger", args, { encoding: "utf-8" });
 }

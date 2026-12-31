@@ -1,9 +1,32 @@
-export default function AccountList({ accounts }) {
+"use client";
+
+import { startTransition, useOptimistic } from "react";
+import { useRouter } from "next/navigation";
+
+export default function AccountList({ accounts, selectedAccount }) {
+  const router = useRouter();
+
+  // Shows the new choice immediately, while the server computes the balances.
+  const [value, setValue] = useOptimistic(selectedAccount ?? "");
+
+  function handleChange(event) {
+    const account = event.target.value;
+    startTransition(() => {
+      setValue(account);
+      router.push(`/?${new URLSearchParams({ account })}`);
+    });
+  }
+
   return (
-    <ul>
+    <select aria-label="Account" value={value} onChange={handleChange}>
+      <option value="" disabled>
+        Select an account
+      </option>
       {accounts.map((account) => (
-        <li key={account}>{account}</li>
+        <option key={account} value={account}>
+          {account}
+        </option>
       ))}
-    </ul>
+    </select>
   );
 }

@@ -1,7 +1,20 @@
-import { getAccounts } from "../lib/hledger";
+import { getAccounts, getBalances } from "../lib/hledger";
+import AccountBalance from "./AccountBalance";
 import AccountList from "./AccountList";
 
-export default async function MainPage() {
+export default async function MainPage({ searchParams }) {
+  const { account } = await searchParams;
   const accounts = await getAccounts();
-  return <AccountList accounts={accounts} />;
+  const selectedAccount = accounts.includes(account) ? account : undefined;
+
+  return (
+    <div>
+      <AccountList accounts={accounts} selectedAccount={selectedAccount} />
+      {selectedAccount && (
+        <AccountBalance
+          balances={await getBalances(selectedAccount, "monthly")}
+        />
+      )}
+    </div>
+  );
 }
