@@ -6,8 +6,6 @@ import { useSelector } from "react-redux";
 
 export default function AccountList({ accounts, selectedAccount }) {
   const router = useRouter();
-  const activeSection = useSelector((state) => state.myAccounts.activeSection);
-  console.log(activeSection);
 
   // Shows the new choice immediately, while the server computes the balances.
   const [value, setValue] = useOptimistic(selectedAccount ?? "");
@@ -16,7 +14,7 @@ export default function AccountList({ accounts, selectedAccount }) {
     const account = event.target.value;
     startTransition(() => {
       setValue(account);
-      router.push(`/?${new URLSearchParams({ account })}`);
+      router.push(`?${new URLSearchParams({ account })}`);
     });
   }
 

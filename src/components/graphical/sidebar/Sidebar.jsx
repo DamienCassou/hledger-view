@@ -22,20 +22,10 @@ const Sidebar = () => {
         {<h3>NAVIGATION</h3>}
         <ul>
           <li>
-            <button
-              className={`sidebar-button ${activeSection.action === "accountsBalance" ? "active" : ""}`}
-              onClick={() =>
-                dispatch(
-                  updateActiveSection({
-                    action: "accountsBalance",
-                    label: "Soldes",
-                  }),
-                )
-              }
-            >
-              <span className="button-icon">💳</span>
-              <span className="button-text">Soldes</span>
-            </button>
+            <a href="/foo">foo</a>
+          </li>
+          <li>
+            <a href="/balance">Balance</a>
           </li>
         </ul>
       </div>

@@ -1,0 +1,90 @@
+/**
+  @fichier src/App.css
+*/
+:root {
+  --bleu-france: #0055a4;
+  --bleu-fonce: #1f3a5f;
+  --bleu-clair: #4684db;
+  --border-radius: 12px;
+  --border-color: #ccd0d3;
+  --gris-clair: #e5e2e2;
+  --gris-moyen: #e9ecef;
+  --gris-fonce: #4f5458;
+  --ombre: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-color: #0055a4;
+  --text-color: #4f5458;
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+  background-color: #f9f9f9;
+  color: #333333;
+}
+
+/* Conteneur principal */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Layout principal (Sidebar + Contenu) */
+.main-layout {
+  display: flex;
+  flex: 1;
+  padding: 10px 20px 10px 5px;
+  /* Espace autour du layout */
+}
+
+/* Contenu principal */
+.content {
+  flex: 1;
+  margin: 0;
+  padding: 10px 0;
+  background-color: #f9f9f9;
+  overflow-y: auto;
+}
+
+/* Div Fond d'écran flou/transparent pour agrémenter les popup ou modal */
+.global-modal-div {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+  /* Effet de flou pour l'arrière-plan */
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 
+  ------------> bouton Enregistrer, Retour des pages modal 
+*/
+.action-buttons {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  background-color: var(--bleu-france);
+  color: white;
+  min-width: 120px;
+}
+
+.action-buttons:hover {
+  background-color: var(--bleu-clair);
+  transform: translateY(-2px);
+}

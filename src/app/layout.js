@@ -1,7 +1,8 @@
+import Sidebar from "../components/graphical/sidebar/Sidebar";
 import StoreProvider from "../lib/StoreProvider";
 import { Geist, Geist_Mono } from "next/font/google";
-import Sidebar from "../components/graphical/sidebar/Sidebar";
 import "./globals.css";
+import "./app.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,8 +24,12 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <StoreProvider>
-          <Sidebar />
-          {children}
+          <div className={"app-container"}>
+            <div className="main-layout">
+              <Sidebar />
+              <main className="content">{children}</main>
+            </div>
+          </div>
         </StoreProvider>
       </body>
     </html>
