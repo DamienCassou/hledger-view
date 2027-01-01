@@ -2,9 +2,12 @@
 
 import { startTransition, useOptimistic } from "react";
 import { useRouter } from "next/navigation";
+import { useSelector } from "react-redux";
 
 export default function AccountList({ accounts, selectedAccount }) {
   const router = useRouter();
+  const activeSection = useSelector((state) => state.myAccounts.activeSection);
+  console.log(activeSection);
 
   // Shows the new choice immediately, while the server computes the balances.
   const [value, setValue] = useOptimistic(selectedAccount ?? "");

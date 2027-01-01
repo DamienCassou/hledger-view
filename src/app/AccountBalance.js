@@ -1,4 +1,6 @@
 export default function AccountBalance({ balances }) {
+  console.log(balances);
+
   return (
     <table>
       <thead>

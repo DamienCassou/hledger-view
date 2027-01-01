@@ -1,0 +1,142 @@
+/* Sidebar: Cible la classe sidebar-container */
+.sidebar-container {
+  width: 185px;
+  min-height: calc(100vh - 80px - 60px);
+  /* 80px (header) + 60px (footer) */
+  margin-right: 20px;
+  overflow-x: hidden;
+  /* remplace l'auto implicite */
+  overflow-y: auto;
+  /* Espace entre sidebar et content */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sections */
+.sidebar-section {
+  margin-bottom: 24px;
+}
+
+.sidebar-section ul {
+  list-style: none;
+  /* Supprime les puces */
+  padding-left: 0;
+  /* Supprime le padding par défaut */
+  margin-left: 0;
+  /* Supprime la marge par défaut */
+}
+
+.sidebar-section h3 {
+  font-size: 13px;
+  color: #0055a4;
+  margin-bottom: 16px;
+  font-family: "Inter", "Montserrat", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Boutons */
+.sidebar-button {
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  color: #333333;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.sidebar-button:hover {
+  background: rgba(230, 240, 255, 0.5);
+  transform: translateX(4px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-button.active {
+  background: #e6f0ff;
+  color: #0055a4;
+  font-weight: 500;
+  box-shadow: 0 4px 8px rgba(0, 85, 164, 0.1);
+}
+
+.sidebar-button.stats-button {
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-button.stats-button:hover {
+  background: #f5f7ff;
+  transform: translateX(4px);
+}
+
+/* Sous-menu */
+.sidebar-submenu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+  padding: 8px 0;
+}
+
+.sidebar-submenu.open {
+  max-height: 300px;
+  transition: max-height 0.5s ease-in;
+}
+
+.submenu-item {
+  font-size: 13px;
+  padding: 8px 12px 8px 32px;
+  /* Indentation pour le sous-menu */
+  color: #666666;
+}
+
+.submenu-item:hover {
+  color: #0055a4;
+  background: rgba(230, 240, 255, 0.3);
+}
+
+/* Bouton de toggle pour le sous-menu */
+.submenu-toggle {
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.submenu-toggle .chevron {
+  transition: transform 0.2s ease;
+}
+
+.submenu-toggle.open .chevron {
+  transform: rotate(180deg);
+}
+
+/* Icônes et texte des boutons */
+.button-icon {
+  font-size: 16px;
+}
+
+.button-text {
+  font-size: 14px;
+}
+
+/* Espaceur qui pousse l'icône vers le bas */
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+  align-self: center;
+  display: flex;
+  justify-content: center;
+}

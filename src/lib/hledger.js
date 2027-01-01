@@ -1,3 +1,4 @@
+import { EOL } from "node:os";
 import { promisify } from "node:util";
 import { execFile } from "node:child_process";
 const execFileAsync = promisify(execFile);
@@ -5,7 +6,7 @@ const execFileAsync = promisify(execFile);
 export async function getAccounts() {
   const { stdout } = await executeHledgerCommand(["accounts"]);
 
-  return stdout.split("\n").filter((line) => line.trim() !== "");
+  return stdout.split(EOL).filter((line) => line.trim() !== "");
 }
 
 export async function getBalances(account, periodicity) {
@@ -19,6 +20,7 @@ export async function getBalances(account, periodicity) {
     `--${periodicity}`,
     "--output-format=json",
   ]);
+
   const { prDates, prTotals } = JSON.parse(stdout);
 
   // A period without any amount is an empty array.
