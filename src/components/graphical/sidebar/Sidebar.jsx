@@ -1,31 +1,35 @@
 "use client";
 
-import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { updateActiveSection } from "../../../slices/AccountsSlice";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 //import { SVGIcons } from "../SVG_icons";
 
 import "./sidebar.css";
 
 const Sidebar = () => {
-  /**
-   * @activeSection {string} "operatione", "descriptions"...
-   *
-   */
-  const dispatch = useDispatch();
-  const activeSection = "navigation";
+  const pathname = usePathname();
 
   return (
     <aside className="sidebar-container">
       {/* Section Navigation Opérations*/}
       <div className="sidebar-section">
-        {<h3>NAVIGATION</h3>}
+        {<h3>Mes Comptes</h3>}
         <ul>
           <li>
-            <a href="/foo">foo</a>
+            <Link
+              href="/balance"
+              className={`sidebar-anchor ${pathname === "/balance" ? "active" : ""}`}
+            >
+              Solde
+            </Link>
           </li>
           <li>
-            <a href="/balance">Balance</a>
+            <Link
+              href="/monthly_total"
+              className={`sidebar-anchor ${pathname === "/monthly_total" ? "active" : ""}`}
+            >
+              Total mensuel
+            </Link>
           </li>
         </ul>
       </div>

@@ -1,0 +1,115 @@
+/**
+*/
+.global-modal-div {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+  /* Effet de flou pour l'arrière-plan */
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-container-charts {
+  background-color: #fff;
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px var(--shadow-color);
+  width: 90vw;
+  max-width: 3000px;
+  max-height: 100vh;
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-body-charts {
+  padding: 1rem;
+  overflow-y: auto;
+  flex: 1;
+  background-color: #fff;
+  height: auto;
+}
+
+.modal-footer-charts {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--gris-moyen);
+}
+
+/* .modal-footer-charts {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--gris-moyen);
+}
+
+.modal-header-charts {
+  background-color: var(--bleu-france);
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modal-header-charts h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+
+
+.category-list-charts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category-item-charts {
+  display: flex;
+  padding: 2rem 1rem 0 1rem;
+  border-bottom: 1px solid var(--gris-moyen);
+  transition: background-color 0.2s;
+}
+
+.category-item-charts:hover {
+  background-color: var(--gris-clair);
+}
+
+.category-content-charts {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.category-title-charts {
+  font-weight: 500;
+  color: var(--gris-fonce);
+}
+
+.category-id-charts {
+  color: var(--gris-fonce);
+  font-size: 0.9rem;
+} */

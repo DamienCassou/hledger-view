@@ -37,13 +37,17 @@
 }
 
 /* Boutons */
-.sidebar-button {
+.sidebar-anchor {
   background: transparent;
   border: none;
   width: 100%;
   text-align: left;
   padding: 10px 12px;
   color: #333333;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 14px;
   cursor: pointer;
   border-radius: 8px;
@@ -55,25 +59,25 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
 }
 
-.sidebar-button:hover {
+.sidebar-anchor:hover {
   background: rgba(230, 240, 255, 0.5);
   transform: translateX(4px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
 }
 
-.sidebar-button.active {
+.sidebar-anchor.active {
   background: #e6f0ff;
   color: #0055a4;
   font-weight: 500;
   box-shadow: 0 4px 8px rgba(0, 85, 164, 0.1);
 }
 
-.sidebar-button.stats-button {
+.sidebar-anchor.stats-button {
   background: #fff;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.sidebar-button.stats-button:hover {
+.sidebar-anchor.stats-button:hover {
   background: #f5f7ff;
   transform: translateX(4px);
 }
